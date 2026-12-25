@@ -39,6 +39,7 @@ def fetch_seller_listings(token: str) -> list[dict]:
             "X-EBAY-C-MARKETPLACE-ID": "EBAY_US",
         },
         params={
+            "q": "card",  # Required by eBay Browse API alongside the seller filter
             "filter": f"sellers:{{{EBAY_SELLER_USERNAME}}}",
             "limit": MAX_ITEMS,
             "sort": "newlyListed",
